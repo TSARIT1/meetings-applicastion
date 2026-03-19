@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: meet-fusion-config
+  namespace: meet-fusion
+data:
+  APP_BASE_URL: "https://meetfusion.example.com"
+  API_BASE_URL: "https://meetfusion.example.com/api"
+  RTC_MODE: "mesh"
+  RTC_SIGNAL_URL: "wss://meetfusion.example.com/api/ws/meetings"
+  MEETING_NOTIFICATIONS_ENABLED: "true"
+  MEETING_NOTIFICATIONS_AUDIT_TOPIC: "meeting.notifications.audit"
+  KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"

@@ -1,0 +1,38 @@
+services:
+  backend:
+    build:
+      context: ../../backend
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/meeting_app_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      APP_BASE_URL: https://www.meetings.tsaritservices.com
+      API_BASE_URL: https://www.meetings.tsaritservices.com/api
+      RTC_MODE: mesh
+      RTC_SIGNAL_URL: wss://www.meetings.tsaritservices.com/api/ws/meetings
+      MAIL_HOST: ${MAIL_HOST}
+      MAIL_PORT: ${MAIL_PORT}
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-true}
+      MAIL_SMTP_STARTTLS: ${MAIL_SMTP_STARTTLS:-true}
+      MEETING_NOTIFICATIONS_ENABLED: ${MEETING_NOTIFICATIONS_ENABLED:-true}
+      MEETING_NOTIFICATIONS_FROM: ${MEETING_NOTIFICATIONS_FROM:-no-reply@meetings.tsaritservices.com}
+      MEETING_REMINDER_LEAD_MINUTES: ${MEETING_REMINDER_LEAD_MINUTES:-10}
+      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:9020:8080"
+
+  frontend:
+    build:
+      context: ../../frontend
+      args:
+        VITE_API_BASE_URL: https://www.meetings.tsaritservices.com/api
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:9021:80"

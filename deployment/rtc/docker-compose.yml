@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  coturn:
+    image: coturn/coturn:4.6.2
+    command:
+      - -n
+      - --log-file=stdout
+      - --external-ip=auto
+      - --listening-port=3478
+      - --min-port=49160
+      - --max-port=49200
+      - --realm=meetfusion.local
+      - --user=${RTC_ICE_USERNAME_1}:${RTC_ICE_CREDENTIAL_1}
+    ports:
+      - "3478:3478"
+      - "3478:3478/udp"
+      - "49160-49200:49160-49200/udp"
+
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --dev --bind 0.0.0.0
+    ports:
+      - "7880:7880"
+      - "7881:7881/udp"

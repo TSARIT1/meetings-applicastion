@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meet-fusion-frontend
+  namespace: meet-fusion
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meet-fusion-frontend
+  template:
+    metadata:
+      labels:
+        app: meet-fusion-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: meet-fusion-frontend:latest
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meet-fusion-frontend
+  namespace: meet-fusion
+spec:
+  selector:
+    app: meet-fusion-frontend
+  ports:
+    - port: 80
+      targetPort: 80
